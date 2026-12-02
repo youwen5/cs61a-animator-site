@@ -1,0 +1,305 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px;
+  max-height: 55%;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: auto;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #9aa8ba; font-size: 11px; }
+
+/* ── Drawing workspace ──────────────────────────────────────────────────── */
+
+.studio {
+  --studio-border: #303049;
+  --studio-muted: #aaa9bf;
+  --studio-accent: #b9dfcc;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(14px, 2.5vw, 28px);
+  background: #11111e;
+}
+
+.studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.studio-header h1 {
+  margin-right: auto;
+  color: #f1e8d7;
+  font: 400 clamp(26px, 3vw, 38px)/1.1 Georgia, serif;
+}
+
+.reveal-code { white-space: nowrap; }
+
+.drawing-picker {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+  color: var(--studio-muted);
+}
+
+.drawing-picker select {
+  min-width: 0;
+  max-width: 245px;
+  padding: 7px 10px;
+  border: 1px solid var(--studio-border);
+  border-radius: 6px;
+  background: #1b1b2d;
+  color: #f1e8d7;
+  color-scheme: dark;
+  font: 13px ui-monospace, monospace;
+}
+
+.canvas-area {
+  flex: 1;
+  min-height: 120px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--studio-border);
+  border-radius: 9px;
+  background: #0b0b15;
+  container-type: size;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  background-color: #0e0e1b;
+  background-image: radial-gradient(circle, #2a2a40 1px, transparent 1px);
+  background-size: 5% 5%;
+  background-position: center;
+}
+
+.playback-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: clamp(12px, 3vw, 30px);
+  padding: 12px 14px;
+  border: 1px solid var(--studio-border);
+  border-radius: 9px;
+  background: #171726;
+}
+
+.slider-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  color: #f1e8d7;
+}
+
+.slider-value {
+  color: var(--studio-accent);
+  font-family: ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.slider-control input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+  accent-color: var(--studio-accent);
+  cursor: pointer;
+}
+
+.restart-btn {
+  padding: 7px 11px;
+  border: 1px solid #516c62;
+  border-radius: 6px;
+  background: #232f30;
+  color: #d8f0e6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.restart-btn:hover { background: #30413f; }
+.studio :focus-visible, .icon-btn:focus-visible {
+  outline: 2px solid #b9dfcc;
+  outline-offset: 3px;
+}
+
+.draw-error, .library-notice {
+  padding: 8px 12px;
+  border: 1px solid #743e4e;
+  border-radius: 6px;
+  background: #2c1825;
+  color: #ffd6dd;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.draw-error {
+  max-height: 120px;
+  overflow: auto;
+  font: 12px/1.5 ui-monospace, monospace;
+}
+
+.draw-error:empty, .library-notice:empty { display: none; }
+
+@media (max-width: 700px) {
+  .app { display: block; height: auto; min-height: 100dvh; }
+  .code-col {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: max(220px, 40dvh);
+    border-right: 0;
+    border-bottom: 1px solid #3a3a5e;
+  }
+  .studio {
+    --preview-size: min(calc(100vw - 30px), 36dvh);
+    min-height: 60dvh;
+    padding: 14px;
+  }
+  .canvas-area { min-height: calc(var(--preview-size) + 2px); }
+  .canvas { width: var(--preview-size); height: var(--preview-size); }
+  .code-hidden .studio {
+    --preview-size: min(calc(100vw - 30px), 75dvh);
+    min-height: 100dvh;
+  }
+}
+
+@media (max-width: 400px) {
+  .drawing-picker { width: 100%; }
+  .drawing-picker select { flex: 1; max-width: none; }
+  .playback-controls { column-gap: 10px; padding-inline: 10px; font-size: 13px; }
+}
+
